@@ -40,3 +40,11 @@ Use Claude Code to:
 - Generate boilerplate
 - Explain errors
 - Help with documentation
+
+
+## Project Guidelines
+
+- Use Conventional Commits.
+- Keep code readable and well documented.
+- Prefer small, focused commits.
+- Review AI-generated code before committing.
