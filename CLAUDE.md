@@ -1,50 +1,13 @@
 # CLAUDE.md
 
-## Project
+## AI Development Rules
 
-This repository contains my Frontend AI Engineer Internship capstone project.
+1. Use controlled React components for all forms. Do not use uncontrolled inputs.
 
-## Tech Stack
+2. Every form must validate required fields, email format, password length, and password confirmation before allowing submission.
 
-- Node.js (LTS)
-- JavaScript
-- Git
-- GitHub
-- Visual Studio Code
-- Claude Code
+3. Every input must have a properly associated `<label>` for accessibility.
 
-## Coding Conventions
+4. Review all AI-generated code before committing. Fix UI, accessibility, and validation issues manually if needed.
 
-- Write clean and readable code.
-- Use meaningful variable and function names.
-- Keep functions small and focused.
-- Add comments only when they improve clarity.
-- Follow consistent formatting.
-
-## Git Conventions
-
-Use Conventional Commits.
-
-Examples:
-
-- feat: add login page
-- fix: resolve navigation bug
-- docs: update README
-- refactor: simplify authentication logic
-
-## AI Usage
-
-Use Claude Code to:
-- Review code
-- Suggest improvements
-- Generate boilerplate
-- Explain errors
-- Help with documentation
-
-
-## Project Guidelines
-
-- Use Conventional Commits.
-- Keep code readable and well documented.
-- Prefer small, focused commits.
-- Review AI-generated code before committing.
+5. Use Conventional Commits for every Git commit.
