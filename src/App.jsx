@@ -1,121 +1,143 @@
 import { useState } from 'react'
-import reactLogo from './assets/react.svg'
-import viteLogo from './assets/vite.svg'
-import heroImg from './assets/hero.png'
 import './App.css'
 
+const initialSettings = {
+  fullName: 'Alicia Chen',
+  email: 'alicia@example.com',
+  notifications: true,
+  compactView: false,
+  theme: 'dark',
+  language: 'English',
+  timezone: 'UTC',
+}
+
 function App() {
-  const [count, setCount] = useState(0)
+  const [settings, setSettings] = useState(initialSettings)
+  const [savedMessage, setSavedMessage] = useState('')
+
+  const handleChange = (event) => {
+    const { name, type, value, checked } = event.target
+    const nextValue = type === 'checkbox' ? checked : value
+
+    setSettings((current) => ({ ...current, [name]: nextValue }))
+  }
+
+  const handleSubmit = (event) => {
+    event.preventDefault()
+    setSavedMessage(`Settings saved for ${settings.fullName}.`)
+  }
 
   return (
-    <>
-      <section id="center">
-        <div className="hero">
-          <img src={heroImg} className="base" width="170" height="179" alt="" />
-          <img src={reactLogo} className="framework" alt="React logo" />
-          <img src={viteLogo} className="vite" alt="Vite logo" />
+    <main className="settings-page">
+      <section className="settings-card">
+        <div className="settings-header">
+          <p className="eyebrow">Preferences</p>
+          <h1>Account settings</h1>
+          <p>Adjust your profile details and how you want the experience to feel.</p>
         </div>
-        <div>
-          <h1>Get started</h1>
-          <p>
-            Edit <code>src/App.jsx</code> and save to test <code>HMR</code>
-          </p>
-        </div>
-        <button
-          type="button"
-          className="counter"
-          onClick={() => setCount((count) => count + 1)}
-        >
-          Count is {count}
-        </button>
+
+        <form className="settings-form" onSubmit={handleSubmit}>
+          <div className="form-grid">
+            <label>
+              <span>Full name</span>
+              <input
+                type="text"
+                name="fullName"
+                value={settings.fullName}
+                onChange={handleChange}
+              />
+            </label>
+
+            <label>
+              <span>Email address</span>
+              <input
+                type="email"
+                name="email"
+                value={settings.email}
+                onChange={handleChange}
+              />
+            </label>
+
+            <label>
+              <span>Theme</span>
+              <select name="theme" value={settings.theme} onChange={handleChange}>
+                <option value="light">Light</option>
+                <option value="dark">Dark</option>
+                <option value="system">System</option>
+              </select>
+            </label>
+
+            <label>
+              <span>Language</span>
+              <select
+                name="language"
+                value={settings.language}
+                onChange={handleChange}
+              >
+                <option value="English">English</option>
+                <option value="Español">Español</option>
+                <option value="Français">Français</option>
+              </select>
+            </label>
+
+            <label>
+              <span>Timezone</span>
+              <input
+                type="text"
+                name="timezone"
+                value={settings.timezone}
+                onChange={handleChange}
+              />
+            </label>
+          </div>
+
+          <div className="toggle-group">
+            <label className="toggle-row">
+              <input
+                type="checkbox"
+                name="notifications"
+                checked={settings.notifications}
+                onChange={handleChange}
+              />
+              <span>Enable notifications</span>
+            </label>
+
+            <label className="toggle-row">
+              <input
+                type="checkbox"
+                name="compactView"
+                checked={settings.compactView}
+                onChange={handleChange}
+              />
+              <span>Use compact view</span>
+            </label>
+          </div>
+
+          <div className="form-actions">
+            <button type="submit">Save changes</button>
+            {savedMessage ? <p className="status-message">{savedMessage}</p> : null}
+          </div>
+        </form>
       </section>
 
-      <div className="ticks"></div>
-
-      <section id="next-steps">
-        <div id="docs">
-          <svg className="icon" role="presentation" aria-hidden="true">
-            <use href="/icons.svg#documentation-icon"></use>
-          </svg>
-          <h2>Documentation</h2>
-          <p>Your questions, answered</p>
-          <ul>
-            <li>
-              <a href="https://vite.dev/" target="_blank">
-                <img className="logo" src={viteLogo} alt="" />
-                Explore Vite
-              </a>
-            </li>
-            <li>
-              <a href="https://react.dev/" target="_blank">
-                <img className="button-icon" src={reactLogo} alt="" />
-                Learn more
-              </a>
-            </li>
-          </ul>
-        </div>
-        <div id="social">
-          <svg className="icon" role="presentation" aria-hidden="true">
-            <use href="/icons.svg#social-icon"></use>
-          </svg>
-          <h2>Connect with us</h2>
-          <p>Join the Vite community</p>
-          <ul>
-            <li>
-              <a href="https://github.com/vitejs/vite" target="_blank">
-                <svg
-                  className="button-icon"
-                  role="presentation"
-                  aria-hidden="true"
-                >
-                  <use href="/icons.svg#github-icon"></use>
-                </svg>
-                GitHub
-              </a>
-            </li>
-            <li>
-              <a href="https://chat.vite.dev/" target="_blank">
-                <svg
-                  className="button-icon"
-                  role="presentation"
-                  aria-hidden="true"
-                >
-                  <use href="/icons.svg#discord-icon"></use>
-                </svg>
-                Discord
-              </a>
-            </li>
-            <li>
-              <a href="https://x.com/vite_js" target="_blank">
-                <svg
-                  className="button-icon"
-                  role="presentation"
-                  aria-hidden="true"
-                >
-                  <use href="/icons.svg#x-icon"></use>
-                </svg>
-                X.com
-              </a>
-            </li>
-            <li>
-              <a href="https://bsky.app/profile/vite.dev" target="_blank">
-                <svg
-                  className="button-icon"
-                  role="presentation"
-                  aria-hidden="true"
-                >
-                  <use href="/icons.svg#bluesky-icon"></use>
-                </svg>
-                Bluesky
-              </a>
-            </li>
-          </ul>
-        </div>
-      </section>
-
-      <div className="ticks"></div>
-      <section id="spacer"></section>
-    </>
+      <aside className="preview-card" aria-label="Settings preview">
+        <h2>Preview</h2>
+        <ul>
+          <li>
+            <strong>Name:</strong> {settings.fullName}
+          </li>
+          <li>
+            <strong>Theme:</strong> {settings.theme}
+          </li>
+          <li>
+            <strong>Language:</strong> {settings.language}
+          </li>
+          <li>
+            <strong>Notifications:</strong> {settings.notifications ? 'On' : 'Off'}
+          </li>
+        </ul>
+      </aside>
+    </main>
   )
 }
 
